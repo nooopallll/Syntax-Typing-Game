@@ -1,0 +1,122 @@
+[
+  {
+    "id": "go-hello-01",
+    "language": "go",
+    "title": "main.go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    name := \"world\"\n    fmt.Println(\"Hello,\", name)\n}\n"
+  },
+  {
+    "id": "go-http-handler-01",
+    "language": "go",
+    "title": "handler.go",
+    "code": "package httpserver\n\nimport (\n    \"encoding/json\"\n    \"net/http\"\n)\n\ntype User struct {\n    ID   int    `json:\"id\"`\n    Name string `json:\"name\"`\n}\n\nfunc Handler(w http.ResponseWriter, r *http.Request) {\n    user := User{ID: 1, Name: \"ada\"}\n    json.NewEncoder(w).Encode(user)\n}\n"
+  },
+  {
+    "id": "go-stats-top-01",
+    "language": "go",
+    "title": "top.go",
+    "code": "package stats\n\nfunc Top[T comparable](items []T, limit int) []T {\n    counts := make(map[T]int)\n    for _, item := range items {\n        counts[item]++\n    }\n    seen := make([]T, 0, limit)\n    for item := range counts {\n        if len(seen) < limit {\n            seen = append(seen, item)\n        }\n    }\n    return seen\n}\n"
+  },
+  {
+    "id": "ts-add-01",
+    "language": "typescript",
+    "title": "add.ts",
+    "code": "function add(a: number, b: number): number {\n  return a + b;\n}\n\nconst result = add(2, 3);\nconsole.log(result);\n"
+  },
+  {
+    "id": "ts-task-filter-01",
+    "language": "typescript",
+    "title": "task-filter.ts",
+    "code": "interface Task {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nfunction filterPending(tasks: Task[]): Task[] {\n  return tasks.filter((task) => !task.done);\n}\n\nexport default filterPending;\n"
+  },
+  {
+    "id": "py-greet-01",
+    "language": "python",
+    "title": "greet.py",
+    "code": "def greet(name):\n    message = \"Hi, \" + name\n    return message\n\nprint(greet(\"world\"))\n"
+  },
+  {
+    "id": "py-top-words-01",
+    "language": "python",
+    "title": "top_words.py",
+    "code": "from collections import Counter\n\ndef top_words(text, limit=3):\n    words = text.lower().split()\n    counts = Counter(words)\n    ranked = counts.most_common(limit)\n    return [word for word, _ in ranked]\n"
+  },
+  {
+    "id": "sql-runs-01",
+    "language": "sql",
+    "title": "runs.sql",
+    "code": "SELECT users.id,\n       users.name,\n       COUNT(runs.id) AS total_runs\nFROM users\nLEFT JOIN runs ON runs.user_id = users.id\nGROUP BY users.id, users.name\nORDER BY total_runs DESC\nLIMIT 10;\n"
+  },
+  {
+    "id": "bash-deploy-01",
+    "language": "bash",
+    "title": "deploy.sh",
+    "code": "#!/bin/bash\nset -euo pipefail\n\ntargets=(\"api\" \"worker\")\n\nfor target in \"${targets[@]}\"; do\n  echo \"deploying ${target}\"\n  docker build -t \"app/${target}\" \"./${target}\"\ndone\n"
+  },
+  {
+    "id": "bash-backup-01",
+    "language": "bash",
+    "title": "backup.sh",
+    "code": "#!/bin/bash\nset -eu\n\nstamp=$(date +%Y%m%d)\narchive=\"/tmp/backup-${stamp}.tar.gz\"\n\ntar -czf \"${archive}\" ./data\necho \"wrote ${archive}\"\n"
+  },
+  {
+    "id": "js-fetch-01",
+    "language": "javascript",
+    "title": "fetch-user.js",
+    "code": "async function loadUser(id) {\n  const res = await fetch(\"/api/users/\" + id);\n  if (!res.ok) {\n    throw new Error(\"request failed\");\n  }\n  return res.json();\n}\n\nloadUser(7).then(console.log);\n"
+  },
+  {
+    "id": "js-filter-01",
+    "language": "javascript",
+    "title": "filter-active.js",
+    "code": "const users = [\n  { name: \"ada\", active: true },\n  { name: \"linus\", active: false },\n];\n\nconst activeNames = users\n  .filter((user) => user.active)\n  .map((user) => user.name);\n\nconsole.log(activeNames);\n"
+  },
+  {
+    "id": "dockerfile-build-01",
+    "language": "dockerfile",
+    "title": "Dockerfile",
+    "code": "FROM golang:1.23-alpine AS build\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 go build -o /out/app ./cmd/server\n\nFROM alpine:3.20\nCOPY --from=build /out/app /usr/local/bin/app\nCMD [\"app\"]\n"
+  },
+  {
+    "id": "yaml-compose-01",
+    "language": "yaml",
+    "title": "compose.yml",
+    "code": "services:\n  api:\n    image: app/api:1.0\n    ports:\n      - \"8080:8080\"\n    environment:\n      LOG_LEVEL: info\n    depends_on:\n      - db\n  db:\n    image: postgres:16-alpine\n"
+  },
+  {
+    "id": "json-config-01",
+    "language": "json",
+    "title": "tsconfig.json",
+    "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"strict\": true,\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\"\n  },\n  \"include\": [\"src\"]\n}\n"
+  },
+  {
+    "id": "html-form-01",
+    "language": "html",
+    "title": "form.html",
+    "code": "<form action=\"/login\" method=\"post\">\n  <label for=\"user\">Username</label>\n  <input id=\"user\" name=\"user\" required />\n\n  <label for=\"pass\">Password</label>\n  <input id=\"pass\" name=\"pass\" type=\"password\" required />\n\n  <button type=\"submit\">Sign in</button>\n</form>\n"
+  },
+  {
+    "id": "css-grid-01",
+    "language": "css",
+    "title": "layout.css",
+    "code": ".shell {\n  display: grid;\n  grid-template-columns: 48px 1fr;\n  grid-template-rows: 35px 1fr 22px;\n  height: 100vh;\n}\n\n.shell > aside {\n  overflow-y: auto;\n  border-right: 1px solid #3c3c3c;\n}\n"
+  },
+  {
+    "id": "rust-result-01",
+    "language": "rust",
+    "title": "parse.rs",
+    "code": "pub fn parse_port(raw: &str) -> Result<u16, String> {\n    let port: u16 = raw\n        .trim()\n        .parse()\n        .map_err(|_| format!(\"invalid port: {}\", raw))?;\n\n    if port == 0 {\n        return Err(\"port must be positive\".to_string());\n    }\n    Ok(port)\n}\n"
+  },
+  {
+    "id": "java-stack-01",
+    "language": "java",
+    "title": "Stack.java",
+    "code": "import java.util.ArrayList;\n\npublic class Stack<T> {\n    private final ArrayList<T> items = new ArrayList<>();\n\n    public void push(T value) {\n        items.add(value);\n    }\n\n    public T pop() {\n        return items.remove(items.size() - 1);\n    }\n}\n"
+  },
+  {
+    "id": "c-duplicate-01",
+    "language": "c",
+    "title": "duplicate.c",
+    "code": "#include <stdlib.h>\n#include <string.h>\n\nchar *duplicate(const char *src) {\n    size_t len = strlen(src);\n    char *out = malloc(len + 1);\n    if (out == NULL) {\n        return NULL;\n    }\n    memcpy(out, src, len + 1);\n    return out;\n}\n"
+  }
+]

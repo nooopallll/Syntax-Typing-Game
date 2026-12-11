@@ -1,0 +1,40 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: typinggame-db
+    environment:
+      POSTGRES_DB: typinggame
+      POSTGRES_USER: typing
+      POSTGRES_PASSWORD: typing
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U typing -d typinggame"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: typinggame-backend
+    environment:
+      PORT: "8082"
+      DATABASE_URL: postgres://typing:typing@db:5432/typinggame?sslmode=disable
+      CORS_ORIGIN: "http://localhost:5173,http://localhost:5174"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    ports:
+      - "8082:8082"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  dbdata:
